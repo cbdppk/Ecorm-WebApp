@@ -1,0 +1,12 @@
+<svg width="1200" height="1200" viewBox="0 0 1200 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="1200" fill="#0A0A0A"/>
+  <rect x="84" y="84" width="1032" height="1032" rx="56" fill="#111827" stroke="#27272A" stroke-width="8"/>
+  <rect x="268" y="250" width="664" height="700" rx="52" fill="#18181B" stroke="#3F3F46" stroke-width="8"/>
+  <rect x="332" y="322" width="536" height="360" rx="28" fill="#27272A"/>
+  <circle cx="448" cy="452" r="56" fill="#FBBF24"/>
+  <path d="M356 646L492 518L598 614L708 490L844 646V682H356V646Z" fill="#FBBF24" fill-opacity="0.85"/>
+  <rect x="332" y="742" width="372" height="28" rx="14" fill="#FBBF24" fill-opacity="0.92"/>
+  <rect x="332" y="796" width="472" height="24" rx="12" fill="#71717A"/>
+  <rect x="332" y="842" width="298" height="24" rx="12" fill="#52525B"/>
+  <text x="600" y="1010" fill="#FAFAFA" font-family="Arial, Helvetica, sans-serif" font-size="62" font-weight="700" text-anchor="middle">Detail Placeholder</text>
+</svg>

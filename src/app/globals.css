@@ -1,0 +1,563 @@
+@import "tailwindcss";
+
+:root {
+  --app-bg: #09090b;
+  --app-bg-rgb: 9, 9, 11;
+  --surface-base: rgba(24, 24, 27, 0.76);
+  --surface-elevated: rgba(17, 24, 39, 0.9);
+  --surface-strong: rgba(39, 39, 42, 0.95);
+  --surface-muted: rgba(24, 24, 27, 0.58);
+  --border-base: rgba(63, 63, 70, 0.55);
+  --border-strong: rgba(82, 82, 91, 0.72);
+  --text-primary: #fafafa;
+  --text-secondary: #d4d4d8;
+  --text-muted: #a1a1aa;
+  --text-faint: #71717a;
+  --accent-soft: rgba(251, 191, 36, 0.38);
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] {
+  --app-bg: #09090b;
+  --app-bg-rgb: 9, 9, 11;
+  --surface-base: rgba(24, 24, 27, 0.76);
+  --surface-elevated: rgba(17, 24, 39, 0.9);
+  --surface-strong: rgba(39, 39, 42, 0.95);
+  --surface-muted: rgba(24, 24, 27, 0.58);
+  --border-base: rgba(63, 63, 70, 0.55);
+  --border-strong: rgba(82, 82, 91, 0.72);
+  --text-primary: #fafafa;
+  --text-secondary: #d4d4d8;
+  --text-muted: #a1a1aa;
+  --text-faint: #71717a;
+  --accent-soft: rgba(251, 191, 36, 0.38);
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  --app-bg: #f6f3ed;
+  --app-bg-rgb: 246, 243, 237;
+  --surface-base: rgba(255, 255, 255, 0.72);
+  --surface-elevated: rgba(255, 255, 255, 0.88);
+  --surface-strong: rgba(241, 245, 249, 0.96);
+  --surface-muted: rgba(255, 255, 255, 0.58);
+  --border-base: rgba(203, 213, 225, 0.82);
+  --border-strong: rgba(148, 163, 184, 0.9);
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --text-faint: #94a3b8;
+  --accent-soft: rgba(245, 158, 11, 0.42);
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at top, rgba(251, 191, 36, 0.12), transparent 28%),
+    radial-gradient(circle at 20% 20%, rgba(14, 165, 233, 0.08), transparent 24%),
+    linear-gradient(180deg, rgba(var(--app-bg-rgb), 1) 0%, rgba(var(--app-bg-rgb), 0.98) 100%);
+  color: var(--text-primary);
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+/* ─── Custom scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--surface-base);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-faint);
+}
+
+/* ─── Selection ─────────────────────────────────────────────────── */
+::selection {
+  background-color: #fbbf24;
+  color: #09090b;
+}
+
+/* ─── Keyframes ──────────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes interactionProgress {
+  0% {
+    transform: translateX(-140%);
+  }
+  50% {
+    transform: translateX(80%);
+  }
+  100% {
+    transform: translateX(320%);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ─── Animation utilities ─────────────────────────────────────────── */
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.5s ease-out forwards;
+}
+
+.animate-slide-down {
+  animation: slideDown 0.25s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.3s ease-out forwards;
+}
+
+.interaction-progress-bar {
+  animation: interactionProgress 1.05s ease-in-out infinite;
+}
+
+/* Staggered children — add style="--i:N" to each child */
+.stagger-children > * {
+  opacity: 0;
+  animation: fadeIn 0.4s ease-out forwards;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+/* ─── Shimmer skeleton ────────────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--surface-strong) 90%, transparent) 25%,
+    color-mix(in srgb, var(--border-strong) 92%, transparent) 50%,
+    color-mix(in srgb, var(--surface-strong) 90%, transparent) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite;
+}
+
+/* ─── Product card hover overlay ──────────────────────────────────── */
+.product-card-overlay {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.group:hover .product-card-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── Image gallery transition ────────────────────────────────────── */
+.gallery-img {
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.gallery-img.exiting {
+  opacity: 0;
+  transform: scale(0.97);
+}
+.gallery-img.entering {
+  opacity: 0;
+  transform: scale(1.02);
+}
+
+.surface-card {
+  background: var(--surface-elevated);
+  border-color: var(--border-base);
+}
+
+.surface-soft {
+  background: var(--surface-base);
+  border-color: var(--border-base);
+}
+
+.text-theme-primary {
+  color: var(--text-primary);
+}
+
+.text-theme-secondary {
+  color: var(--text-secondary);
+}
+
+.text-theme-muted {
+  color: var(--text-muted);
+}
+
+.border-zinc-800,
+.border-zinc-800\/60 {
+  border-color: var(--border-base) !important;
+}
+
+.border-zinc-700 {
+  border-color: var(--border-strong) !important;
+}
+
+.bg-zinc-950 {
+  background-color: rgba(var(--app-bg-rgb), 0.9) !important;
+}
+
+.bg-zinc-950\/95 {
+  background-color: rgba(var(--app-bg-rgb), 0.94) !important;
+}
+
+.bg-zinc-950\/50 {
+  background-color: rgba(var(--app-bg-rgb), 0.5) !important;
+}
+
+.bg-zinc-950\/90 {
+  background-color: rgba(var(--app-bg-rgb), 0.9) !important;
+}
+
+.bg-zinc-900 {
+  background-color: var(--surface-elevated) !important;
+}
+
+.bg-zinc-900\/50 {
+  background-color: color-mix(in srgb, var(--surface-elevated) 60%, transparent) !important;
+}
+
+.bg-zinc-900\/30 {
+  background-color: color-mix(in srgb, var(--surface-elevated) 35%, transparent) !important;
+}
+
+.bg-zinc-800 {
+  background-color: var(--surface-strong) !important;
+}
+
+.text-zinc-100 {
+  color: var(--text-primary) !important;
+}
+
+.text-zinc-300,
+.text-zinc-200 {
+  color: var(--text-secondary) !important;
+}
+
+.text-zinc-400 {
+  color: var(--text-muted) !important;
+}
+
+.text-zinc-500,
+.text-zinc-600 {
+  color: var(--text-faint) !important;
+}
+
+.text-zinc-700 {
+  color: color-mix(in srgb, var(--text-faint) 72%, white) !important;
+}
+
+.hover\:bg-zinc-800:hover {
+  background-color: var(--surface-strong) !important;
+}
+
+.hover\:text-zinc-100:hover,
+.hover\:text-zinc-200:hover,
+.hover\:text-zinc-300:hover {
+  color: var(--text-primary) !important;
+}
+
+.hover\:text-zinc-400:hover {
+  color: var(--text-secondary) !important;
+}
+
+.hover\:border-zinc-500:hover,
+.hover\:border-zinc-700:hover {
+  border-color: var(--border-strong) !important;
+}
+
+.cl-rootBox,
+.cl-cardBox,
+.cl-pageScrollBox,
+.cl-page {
+  background: transparent !important;
+  color: var(--text-primary) !important;
+}
+
+.cl-card,
+.cl-main,
+.cl-footer,
+.cl-navbar,
+.cl-userButtonPopoverCard,
+.cl-userButtonPopoverMain,
+.cl-userPreview,
+.cl-menuList,
+.cl-modalContent,
+.cl-profilePage,
+.cl-profileSection,
+.cl-userPreviewMainIdentifier,
+.cl-profileSectionContent,
+.cl-accordionTriggerButton {
+  background: var(--surface-elevated) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-base) !important;
+}
+
+.cl-card,
+.cl-navbar,
+.cl-userButtonPopoverCard,
+.cl-menuList,
+.cl-modalContent {
+  box-shadow: 0 24px 60px -32px rgba(15, 23, 42, 0.45) !important;
+}
+
+.cl-headerTitle,
+.cl-formFieldLabel,
+.cl-formHeaderTitle,
+.cl-formHeaderSubtitle,
+.cl-userPreviewMainIdentifier,
+.cl-profileSectionTitleText,
+.cl-badge,
+.cl-formFieldSuccessText {
+  color: var(--text-primary) !important;
+}
+
+.cl-headerSubtitle,
+.cl-footerActionText,
+.cl-formFieldHintText,
+.cl-userPreviewSecondaryIdentifier,
+.cl-profileSectionSubtitleText,
+.cl-formFieldWarningText {
+  color: var(--text-muted) !important;
+}
+
+.cl-identityPreview {
+  border: 1px solid var(--border-base) !important;
+  background: var(--surface-muted) !important;
+  border-radius: 1rem !important;
+  padding: 0.8rem 1rem !important;
+}
+
+.cl-identityPreviewText {
+  color: var(--text-primary) !important;
+  font-weight: 600 !important;
+  opacity: 1 !important;
+}
+
+.cl-formFieldInput,
+.cl-formFieldInputGroup,
+.cl-formFieldInputShowPasswordButton,
+.cl-otpCodeFieldInput,
+.cl-socialButtonsBlockButton,
+.cl-formResendCodeLink,
+.cl-identityPreviewEditButton,
+.cl-alert,
+.cl-userButtonTrigger,
+.cl-userButtonPopoverActionButton,
+.cl-menuButton,
+.cl-menuItem,
+.cl-navbarButton,
+.cl-navbarMobileMenuButton,
+.cl-profileSectionPrimaryButton,
+.cl-accordionTriggerButton {
+  background: var(--surface-muted) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-base) !important;
+  box-shadow: none !important;
+}
+
+.cl-socialButtonsBlockButton:hover,
+.cl-userButtonTrigger:hover,
+.cl-userButtonPopoverActionButton:hover,
+.cl-menuButton:hover,
+.cl-menuItem:hover,
+.cl-navbarButton:hover,
+.cl-navbarMobileMenuButton:hover,
+.cl-profileSectionPrimaryButton:hover,
+.cl-accordionTriggerButton:hover {
+  background: var(--surface-strong) !important;
+  border-color: var(--border-strong) !important;
+}
+
+.cl-formFieldInput::placeholder,
+.cl-formFieldInputGroup input::placeholder {
+  color: var(--text-faint) !important;
+}
+
+.cl-otpCodeFieldInputContainer {
+  width: 100% !important;
+}
+
+.cl-otpCodeFieldInputs {
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  gap: 0.65rem !important;
+  width: 100% !important;
+}
+
+.cl-otpCodeFieldInput {
+  min-height: 3.25rem !important;
+  border-radius: 1rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 1.125rem !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+}
+
+.cl-otpCodeFieldInput[data-focus-within="true"] {
+  border-color: rgba(251, 191, 36, 0.58) !important;
+  background: var(--surface-elevated) !important;
+  box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.18) !important;
+}
+
+[data-testid="otp-input-segment"] > div:not([class]) {
+  display: flex !important;
+  width: 100% !important;
+  height: 100% !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: var(--text-primary) !important;
+  font-size: 1.125rem !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+}
+
+[data-testid="otp-input-segment"][data-focus-within="true"] > div:last-child {
+  display: flex !important;
+  width: 100% !important;
+  height: 100% !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+[data-testid="otp-input-segment"][data-focus-within="true"] > div:last-child > div {
+  width: 2px !important;
+  height: 1.35rem !important;
+  border-radius: 999px !important;
+  background: #fbbf24 !important;
+  box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.18) !important;
+}
+
+.cl-dividerLine {
+  background: var(--border-base) !important;
+}
+
+.cl-dividerText {
+  background: var(--surface-elevated) !important;
+  color: var(--text-faint) !important;
+}
+
+.cl-formButtonPrimary,
+.cl-footerActionLink,
+.cl-formResendCodeLink,
+.cl-identityPreviewEditButton {
+  color: #0f172a !important;
+}
+
+.cl-formButtonPrimary {
+  background: #fbbf24 !important;
+}
+
+.cl-formButtonPrimary:hover {
+  background: #fcd34d !important;
+}
+
+.cl-footerActionLink,
+.cl-formResendCodeLink,
+.cl-identityPreviewEditButton {
+  color: #f59e0b !important;
+  font-weight: 600 !important;
+  opacity: 1 !important;
+}
+
+.cl-formFieldErrorText,
+.cl-alertText {
+  color: #f87171 !important;
+}
+
+.cl-modalBackdrop {
+  background: rgba(9, 9, 11, 0.58) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+[data-ui-pending="true"] {
+  position: relative !important;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+button[data-ui-pending="true"],
+a[data-ui-pending="true"],
+input[type="submit"][data-ui-pending="true"] {
+  color: transparent !important;
+}
+
+[data-ui-pending="true"] > * {
+  opacity: 0 !important;
+}
+
+[data-ui-pending="true"]::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1rem;
+  height: 1rem;
+  margin-left: -0.5rem;
+  margin-top: -0.5rem;
+  border-radius: 999px;
+  border: 2px solid color-mix(in srgb, var(--text-primary) 18%, transparent);
+  border-top-color: #fbbf24;
+  animation: spin 0.8s linear infinite;
+}

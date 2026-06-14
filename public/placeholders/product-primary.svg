@@ -1,0 +1,14 @@
+<svg width="1200" height="1200" viewBox="0 0 1200 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="1200" fill="#0A0A0A"/>
+  <rect x="84" y="84" width="1032" height="1032" rx="56" fill="#111827" stroke="#27272A" stroke-width="8"/>
+  <circle cx="600" cy="460" r="156" fill="#FBBF24" fill-opacity="0.14"/>
+  <rect x="320" y="310" width="560" height="300" rx="44" fill="#18181B" stroke="#3F3F46" stroke-width="8"/>
+  <rect x="430" y="402" width="340" height="116" rx="20" fill="#FBBF24"/>
+  <path d="M506 460H694" stroke="#09090B" stroke-width="24" stroke-linecap="round"/>
+  <path d="M600 366V554" stroke="#09090B" stroke-width="24" stroke-linecap="round"/>
+  <rect x="316" y="692" width="568" height="32" rx="16" fill="#FBBF24" fill-opacity="0.92"/>
+  <rect x="316" y="760" width="432" height="24" rx="12" fill="#71717A"/>
+  <rect x="316" y="810" width="360" height="24" rx="12" fill="#52525B"/>
+  <text x="600" y="926" fill="#FAFAFA" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="700" text-anchor="middle">Upload Product Image</text>
+  <text x="600" y="992" fill="#A1A1AA" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="400" text-anchor="middle">Replace this placeholder in /admin/products</text>
+</svg>

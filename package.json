@@ -1,0 +1,55 @@
+{
+  "name": "ecorm-webapp",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "prisma generate && next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test:unit": "vitest run",
+    "test:unit:watch": "vitest",
+    "test:e2e": "playwright test",
+    "prisma:deploy": "prisma migrate deploy",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:seed": "prisma db seed",
+    "seed:auth-users": "node scripts/sync-seeded-clerk-users.mjs",
+    "prisma:invariants": "node prisma/invariant-check.mjs",
+    "prisma:studio": "prisma studio"
+  },
+  "prisma": {
+    "seed": "node prisma/seed.mjs"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.4.2",
+    "@clerk/nextjs": "^6.39.0",
+    "@prisma/client": "^7.4.2",
+    "@sentry/nextjs": "^10.22.0",
+    "next": "^16.1.6",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "stripe": "^20.4.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1",
+    "@tailwindcss/postcss": "^4.2.1",
+    "@types/node": "^24.10.1",
+    "@types/pg": "^8.15.6",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "@vitest/coverage-v8": "^3.2.4",
+    "dotenv": "^17.3.1",
+    "eslint": "^9.21.0",
+    "eslint-config-next": "^16.1.6",
+    "postcss": "^8.4.41",
+    "pg": "^8.16.3",
+    "prisma": "^7.4.2",
+    "tailwindcss": "^4.2.1",
+    "typescript": "^5.6.3",
+    "vitest": "^3.2.4"
+  }
+}
